@@ -16,6 +16,6 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
-    "node-telegram-bot-api": "^2.1.0"
+    "node-telegram-bot-api": "^2.5.1"
   }
 }
