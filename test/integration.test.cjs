@@ -26,6 +26,9 @@ function application(t, options = {}) {
 		const data = await new Response(init.body, { headers: init.headers }).formData()
 		const params = Object.fromEntries(data)
 		requests.push({ method, params })
+		if (method === 'getMe') {
+			return Response.json({ ok: true, result: { id: 123, is_bot: true, first_name: 'Test', username: 'test_bot' } })
+		}
 		if (method === 'getFile') {
 			return Response.json({ ok: true, result: { file_id: params.file_id, file_path: `photos/${params.file_id}.jpg` } })
 		}
@@ -149,5 +152,5 @@ test('real middleware ignores non-message updates', async (t) => {
 	await context.bot.handleUpdate({ update_id: 2, channel_post: { date: 0, ...message(-1001, '/start') } })
 	await flush()
 	assert.equal(context.jobs.length, 0)
-	assert.equal(context.requests.length, 0)
+	assert.deepEqual(context.requests.map(({ method }) => method), ['getMe'])
 })
